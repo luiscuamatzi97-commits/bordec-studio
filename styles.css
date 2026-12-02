@@ -765,8 +765,8 @@ body:not(.editing) .htile.empty { opacity: .35; box-shadow: none; }
 .wheel { height: calc(var(--top) + var(--ch) + 300px); }
 .wheel.row { height: calc(var(--top) + var(--ch) * 1.22 + 300px); }
 @media (max-width: 699.98px) {
-  .wheel { height: calc(var(--top) + var(--ch) + 330px); }
-  .wheel.row { height: calc(var(--top) + var(--ch) * 1.22 + 330px); }
+  .wheel { height: calc(var(--top) + var(--ch) + 350px); }
+  .wheel.row { height: calc(var(--top) + var(--ch) * 1.22 + 400px); }
   .wp-panel { padding: 16px; gap: 12px; }
   .wp-panel .wp-actions { display: grid; width: 100%; }
   .wp-panel .wp-actions .btn { width: 100%; }
