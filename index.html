@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://wrzptgalxvvonsxfpinr.supabase.co; connect-src 'self' https://wrzptgalxvvonsxfpinr.supabase.co wss://wrzptgalxvvonsxfpinr.supabase.co; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://bordecstudio.com https://wrzptgalxvvonsxfpinr.supabase.co; connect-src 'self' https://wrzptgalxvvonsxfpinr.supabase.co wss://wrzptgalxvvonsxfpinr.supabase.co; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bordec Studio</title>
 <meta name="description" content="Bordado y estampado DTF: playeras, sudaderas, polos y uniformes. Elige tu prenda, talla y color y pide por WhatsApp.">
@@ -146,11 +146,14 @@
       <div class="wheel-pointer">
         <svg class="wp-arc" id="wArc" viewBox="0 0 440 58" role="img" aria-label=""><path id="arcPath" d="M 34 54 Q 220 4 406 54" fill="none"/><text text-anchor="middle"><textPath href="#arcPath" startOffset="50%" id="arcText"></textPath></text></svg>
         <span class="wp-arrow" aria-hidden="true">▲</span>
-        <p class="wp-name" id="wName" aria-live="polite">Cargando diseños…</p>
-        <p class="wp-price" id="wPrice"></p>
-        <div class="wp-actions">
-          <button class="btn btn-dark" id="wOpen" type="button">Elegir talla y color</button>
-          <button class="btn btn-line" id="wAll" type="button">Ver todos los modelos</button>
+        <div class="wp-panel">
+          <p class="wp-name" id="wName" aria-live="polite">Cargando diseños…</p>
+          <p class="wp-price" id="wPrice"></p>
+          <p class="wp-ship" id="wShipWrap" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="17.5" r="1.7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span id="wShip"></span></p>
+          <div class="wp-actions">
+            <button class="btn btn-dark" id="wOpen" type="button">Elegir talla y color</button>
+            <button class="btn btn-line" id="wAll" type="button">Ver todos los modelos</button>
+          </div>
         </div>
       </div>
     </div>

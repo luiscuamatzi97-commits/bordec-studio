@@ -427,6 +427,7 @@ const SHIP_DEF = 'Costo de envío $150 a todo México';
 function setArc(s) {
   const t = (s && s.ship) || colShip();
   $('#arcText').textContent = t; $('#wArc').setAttribute('aria-label', t); $('#wArc').style.display = t ? '' : 'none';
+  $('#wShip').textContent = t; $('#wShipWrap').hidden = !t;
 }
 function selectW(force) {
   const s = SL[idxOf()], p = s && s.p;
@@ -436,7 +437,8 @@ function selectW(force) {
   $('#wName').textContent = s.text || (p ? p.name : '');
   setArc(s);
   if (!p) { $('#wPrice').textContent = ''; return; }
-  $('#wPrice').innerHTML = `<span>${esc(priceLabel(p))}</span>${p.garment === 'print3d' ? `<span>${WS_3D}</span>` : p.wholesale_price && p.wholesale_min ? `<span>Mayoreo ${fmt(p.wholesale_price)} desde ${p.wholesale_min} pzs</span>` : ''}`;
+  const wsTxt = p.garment === 'print3d' ? WS_3D : p.wholesale_price && p.wholesale_min ? `Mayoreo ${fmt(p.wholesale_price)} desde ${p.wholesale_min} pzs` : '';
+  $('#wPrice').innerHTML = `<span class="wp-pill${Number(p.price) > 0 ? '' : ' is-quote'}">${esc(priceLabel(p))}</span>${wsTxt ? `<span class="wp-ws">${esc(wsTxt)}</span>` : ''}`;
 }
 // with 4 cards or fewer the wheel does not loop: positions stay between the first and last card
 const loops = () => SL.length > 4;
@@ -549,16 +551,19 @@ function card(it, k) {
   const action = admin ? `<button class="btn btn-dark card-add" type="button" data-sedit="${k}">Editar</button>`
     : `<button class="btn btn-dark card-add" type="button" data-slide="${k}">${label}</button>`;
   const visual = it.img ? `<img class="card-photo" src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">` : garmentSVG(p);
+  const priced = p && Number(p.price) > 0;
   return `<article class="card">
+    <div class="card-head">
+      <span class="card-cat">${esc(it.col.title)}</span>
+      <h3 class="card-name">${esc(it.name)}</h3>
+    </div>
     <div class="card-visual" data-slide="${k}" role="button" tabindex="0" aria-label="Ver ${esc(it.name)}">
       ${p && p.badge ? `<span class="card-badge">${esc(p.badge)}</span>` : ''}${p && !p.visible ? '<span class="card-hidden">Oculta</span>' : ''}
       ${visual}
     </div>
     <div class="card-body">
-      <span class="card-cat">${esc(it.col.title)}</span>
-      <span class="card-name">${esc(it.name)}</span>
       ${ws}
-      <div class="card-row"><span class="card-price">${p ? priceLabel(p) : ''}</span>${action}</div>
+      <div class="card-row"><span class="card-price${priced ? '' : ' is-quote'}">${p ? priceLabel(p) : 'Cotizar'}</span>${action}</div>
     </div>
   </article>`;
 }
