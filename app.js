@@ -398,7 +398,7 @@ function layoutW(instant) {
       c.dataset.ang = d;
       if (jump) { void c.offsetWidth; c.style.transition = ''; }
       c.style.zIndex = String(100 - Math.round(a * 10));
-      c.style.setProperty('--act', Math.max(0, 1 - a).toFixed(3));
+      c.style.setProperty('--act', Math.max(0, 1 - a * 2.5).toFixed(3)); // only the card right at the centre grows
       c.style.visibility = a > 2.6 ? 'hidden' : '';
       c.classList.toggle('is-active', a < .5);
       c.setAttribute('aria-selected', a < .5 ? 'true' : 'false');
@@ -416,7 +416,7 @@ function layoutW(instant) {
     c.dataset.ang = ang;
     if (jump) { void c.offsetWidth; c.style.transition = ''; }
     c.style.zIndex = String(100 - Math.round(a * 10));
-    c.style.setProperty('--act', Math.max(0, 1 - a).toFixed(3));
+    c.style.setProperty('--act', Math.max(0, 1 - a * 2.5).toFixed(3)); // only the card right at the centre grows
     c.style.visibility = Math.abs(ang) > 104 ? 'hidden' : '';
     c.classList.toggle('is-active', a < .5);
     c.setAttribute('aria-selected', a < .5 ? 'true' : 'false');

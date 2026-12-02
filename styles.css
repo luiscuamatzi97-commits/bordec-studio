@@ -662,7 +662,7 @@ body.is-loading { overflow: hidden; }
 
 /* Navidad 3D hero: cards in a row, framed like printed covers */
 .wheel.row .wcard { transform-origin: 50% 50%; }
-.wheel.row .wcard-in { background: var(--paper); padding: 12px; transform: scale(calc(1 + var(--act, 0) * .12)); transform-origin: 50% 60%; box-shadow: 0 22px 50px var(--shade-35); }
+.wheel.row .wcard-in { background: var(--paper); padding: 12px; transform: scale(calc(1 + var(--act, 0) * .22)); transform-origin: 50% 60%; box-shadow: 0 22px 50px var(--shade-35); }
 .wheel.row .wcard-vis.photo { inset: 12px !important; border-radius: 14px; overflow: hidden; }
 .wheel.row .wheel-ring { display: none; }
 .wheel.row .wcard .wcard-in:not([style*="background"]) { background: var(--paper); color: var(--ink); }
